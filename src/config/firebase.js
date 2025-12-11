@@ -1,8 +1,9 @@
 // Firebase configuration for Admin Backoffice
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
 import { getDatabase } from 'firebase/database';
+import { getStorage } from 'firebase/storage';
+import { getFirestore } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
 
 const firebaseConfig = {
@@ -17,12 +18,26 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+let app, auth, database, storage, firestore, functions;
 
-// Initialize Firebase services
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const rtdb = getDatabase(app, "https://vixter-451b3-default-rtdb.firebaseio.com");
-export const functions = getFunctions(app, 'us-east1');
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  database = getDatabase(app, "https://vixter-451b3-default-rtdb.firebaseio.com");
+  storage = getStorage(app);
+  firestore = getFirestore(app);
+  functions = getFunctions(app, 'us-east1');
+} catch (error) {
+  console.error("Error initializing Firebase:", error);
+  throw new Error(`Firebase initialization failed: ${error.message}`);
+}
 
+export {
+  auth,
+  database,
+  storage,
+  firestore,
+  firestore as db,
+  functions
+};
 export default app;

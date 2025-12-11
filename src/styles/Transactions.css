@@ -1,0 +1,9 @@
+.transactions-page {
+  max-width: 1400px;
+}
+
+.transaction-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
